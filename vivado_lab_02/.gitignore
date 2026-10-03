@@ -1,0 +1,9 @@
+build/
+.Xil/
+*.jou
+*.log
+*.str
+*.zip
+*.aux
+*.out
+*.toc

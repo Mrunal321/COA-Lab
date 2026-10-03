@@ -2,6 +2,10 @@
 
 This folder contains one self-contained lab handout PDF, Verilog source files, and simple associated testbenches for a beginner-level lab on adders, multipliers, and ALU design.
 
+## Vivado Lab 2
+
+The [vivado_lab_02](vivado_lab_02/) folder is a ready-to-create Vivado project for a one-hour 4-bit ripple-carry-adder lab. It includes the Verilog sources, a self-checking testbench, Basys 3 constraints, a project-generation Tcl script, student handout, and instructions for behavioural and post-implementation timing simulation.
+
 ## Folder Structure
 
 - `handout/` - LaTeX source and generated PDF handout. Use this PDF for both explanation and lab instructions.
