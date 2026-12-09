@@ -1,9 +1,5 @@
 `timescale 1ns/1ps
 
-// Paste this entire file into the right-hand design.sv editor.
-// All required design modules are included below.
-
-// Original circuit from verilog/02_ripple_carry_adder/full_adder.v
 module full_adder(
     input  wire a,
     input  wire b,
