@@ -1,0 +1,6 @@
+# Generated simulation executables, logs, waveforms, and Python caches.
+/build/
+*.vcd
+*.vvp
+__pycache__/
+*.pyc
