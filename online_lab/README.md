@@ -2,7 +2,7 @@
 
 Each activity has a complete **design.sv + testbench.sv** pair. Start with the AND gate, then the full adder and counter for the two-hour FDP session. Half adder, ripple-carry adder, multiplier, and ALU are also ready to run. Each folder has a short explanation and expected output.
 
-[Participant handout](../handout/FDP_Online_Verilog_Lab.pdf) · [Instructor guide](INSTRUCTOR_GUIDE.md) · [Verification record](VERIFICATION.md)
+[Participant handout](../handout/FDP_Verilog_Lab.pdf) · [Instructor guide](INSTRUCTOR_GUIDE.md) · [Verification record](VERIFICATION.md)
 
 ## Run in EDA Playground
 
@@ -61,12 +61,11 @@ python3 scripts/run_simulations.py --activity counter
 
 The runner selects one design/testbench pair at a time. Results are kept in `build/<activity>/` so waveform files cannot overwrite another exercise's output. `build/simulation_results.json` records the latest invocation.
 
-## Rebuild the workshop PDF and download pack
+## Rebuild the download pack
 
-The LaTeX handout imports the six core `.sv` files directly, keeping those code listings synchronized. It links to the ready-to-run extension pairs.
+The pack contains the available PDF handouts and exercise files. After changing an exercise or handout, rebuild the pack with:
 
 ```bash
-latexmk -pdf -interaction=nonstopmode -halt-on-error -cd handout/FDP_Online_Verilog_Lab.tex
 python3 scripts/build_lab_pack.py
 ```
 

@@ -86,7 +86,6 @@ vivado_lab_02/
 ├── sim/tb_rca4_lab_top.v
 └── docs/
     ├── LAB2_HANDOUT.pdf
-    ├── LAB2_HANDOUT.tex
     └── INSTRUCTOR_GUIDE.md
 ~~~
 

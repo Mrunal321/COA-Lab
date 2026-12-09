@@ -9,19 +9,18 @@ DESTINATION = ROOT / 'handout' / 'FDP_Online_Lab_Pack.zip'
 
 def main():
     required = ['README.md', '.gitignore',
-                'handout/FDP_Online_Verilog_Lab.tex',
-                'handout/FDP_Online_Verilog_Lab.pdf']
+                'handout/FDP_Verilog_Lab.pdf']
     files = [ROOT / name for name in required]
     for folder, patterns in [('online_lab', ['*.sv', '*.md', '*.json']),
                              ('scripts', ['*.py']), ('verilog', ['*.v']),
                              ('demo', ['*.md', '*.pdf']),
-                             ('vivado_lab_02', ['*.md', '*.v', '*.tcl', '*.xdc', '*.tex', '*.pdf'])]:
+                             ('vivado_lab_02', ['*.md', '*.v', '*.tcl', '*.xdc', '*.pdf'])]:
         for pattern in patterns:
-            files.extend((ROOT / folder).rglob(pattern))
-    files.extend(ROOT / name for name in ['handout/COA_Lab_Work.tex',
-                                          'handout/COA_Lab_Work.pdf'])
+            files.extend(path for path in (ROOT / folder).rglob(pattern)
+                         if not {'build', '.Xil'} & set(path.relative_to(ROOT).parts))
+    files.append(ROOT / 'handout/COA_Lab_Work.pdf')
     if not all(path.is_file() for path in files):
-        raise SystemExit('Missing required file; compile the PDF handout before packaging.')
+        raise SystemExit('Missing a required file; check the PDF handouts and repository contents.')
     # Fixed timestamps and sorted members make repeated packaging reproducible.
     with zipfile.ZipFile(DESTINATION, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(set(files)):

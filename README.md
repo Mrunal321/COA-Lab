@@ -35,7 +35,7 @@ The ALU implements **ADD, SUB, AND, and OR**. During SUB, the output named `carr
 
 ## FDP workshop materials
 
-From -->[FDP_Online_Verilog_Lab.pdf](handout/FDP_Online_Verilog_Lab.pdf): browser setup, full adder, counter, functional verification, waveform reading, and debugging. The [instructor guide](online_lab/INSTRUCTOR_GUIDE.md) gives timing, discussion prompts, and deliberate-bug exercises. The [complete lab pack](handout/FDP_Online_Lab_Pack.zip) contains the PDF, editable LaTeX, and all seven activity pairs.
+[FDP_Verilog_Lab.pdf](handout/FDP_Verilog_Lab.pdf): browser setup, full adder, counter, functional verification, waveform reading, and debugging. The [instructor guide](online_lab/INSTRUCTOR_GUIDE.md) gives timing, discussion prompts, and deliberate-bug exercises. The [complete lab pack](handout/FDP_Online_Lab_Pack.zip) contains the PDF and all seven activity pairs.
 
 ## Run all checks locally
 
@@ -64,7 +64,7 @@ The original files are retained under [verilog/](verilog/). Their testbenches **
 |---|---|
 | `online_lab/` | Complete `.sv` pairs, per-circuit explanations, browser instructions |
 | `scripts/` | Local simulation runner and lab-pack builder |
-| `handout/` | Original and FDP PDFs with editable LaTeX |
+| `handout/` | Original and FDP PDFs and the lab pack |
 | `verilog/` | Original half/full adder, ripple-carry adder, multiplier, ALU and `tb_*.v` files |
 | `vivado_lab_02/` | Separate FPGA implementation lab |
 | `demo/` | Original arithmetic demonstration flow |
