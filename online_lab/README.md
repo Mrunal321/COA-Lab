@@ -2,7 +2,6 @@
 
 Each activity has a complete **design.sv + testbench.sv** pair. Start with the AND gate, then the full adder and counter for the two-hour FDP session. Half adder, ripple-carry adder, multiplier, and ALU are also ready to run. Each folder has a short explanation and expected output.
 
-[Participant handout](../handout/FDP_Verilog_Lab.pdf) · [Instructor guide](INSTRUCTOR_GUIDE.md) · [Verification record](VERIFICATION.md)
 
 ## Run in EDA Playground
 
