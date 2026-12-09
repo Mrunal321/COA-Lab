@@ -22,7 +22,6 @@ No local Vivado installation or FPGA board is needed. These are functional RTL s
 |---|---|---|---|
 | [AND gate](00_and_gate/) | [design.sv](00_and_gate/design.sv) | [testbench.sv](00_and_gate/testbench.sv) | `PASS: all 4 AND-gate cases.` |
 | [Half adder](03_half_adder/) | [design.sv](03_half_adder/design.sv) | [testbench.sv](03_half_adder/testbench.sv) | `PASS: all 4 half-adder cases.` |
-
 | [Full adder](01_full_adder/) | [design.sv](01_full_adder/design.sv) | [testbench.sv](01_full_adder/testbench.sv) | `PASS: all 8 full-adder cases.` |
 | [4-bit counter](02_counter/) | [design.sv](02_counter/design.sv) | [testbench.sv](02_counter/testbench.sv) | `PASS: reset, count, wraparound and restart.` |
 | [4-bit ripple-carry adder](04_ripple_carry_adder/) | [design.sv](04_ripple_carry_adder/design.sv) | [testbench.sv](04_ripple_carry_adder/testbench.sv) | `PASS: 6 ripple-carry-adder cases.` |
