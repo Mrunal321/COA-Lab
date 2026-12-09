@@ -19,12 +19,12 @@ Choose **SystemVerilog/Verilog**, **Icarus Verilog**, and compile option `-g2012
 | 3 | 5 | 15 |
 | 15 | 15 | 225 |
 
-The original design uses `assign product = a * b`. All 256 unsigned input pairs are checked. The eight-bit result prevents truncating 15 x 15.
+The original design uses `assign product = a * b`. Six selected unsigned input pairs are checked. The eight-bit result prevents truncating 15 x 15.
 
 Successful final log message:
 
 ```text
-PASS: all 256 multiplier cases.
+PASS: 6 multiplier cases.
 ```
 
 The supplied testbench checks outputs with `!==`, so an unexpected X or Z fails instead of being silently accepted. It writes `dump.vcd`. In EPWave, select **Get Signals** and add `a`, `b`, `product`. Start with **Zoom Fit**; zoom into individual cases to read values. Testbench `#10` waits space out cases and are not physical propagation-delay measurements.

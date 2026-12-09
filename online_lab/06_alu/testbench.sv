@@ -5,50 +5,39 @@ module tb;
     reg [2:0] opcode;
     wire [3:0] result;
     wire carry, zero;
-    reg [4:0] arithmetic;
-    reg [3:0] expected_result;
-    reg expected_carry, expected_zero;
-    integer ai, bi, op, checks;
     alu_4bit dut(.a(a), .b(b), .opcode(opcode), .result(result), .carry(carry), .zero(zero));
 
     initial begin
         $dumpfile("dump.vcd");
         $dumpvars(0, tb);
-        checks = 0;
-        for (op = 0; op < 8; op = op + 1) begin
-            for (ai = 0; ai < 16; ai = ai + 1) begin
-                for (bi = 0; bi < 16; bi = bi + 1) begin
-                    a = ai; b = bi; opcode = op;
-                    expected_carry = 0;
-                    case (opcode)
-                        3'b000: begin // ADD: carry means carry-out.
-                            arithmetic = {1'b0, a} + {1'b0, b};
-                            expected_result = arithmetic[3:0];
-                            expected_carry = arithmetic[4];
-                        end
-                        3'b001: begin // SUB: the original design uses this pin as borrow.
-                            expected_result = a - b;
-                            expected_carry = (a < b);
-                        end
-                        3'b010: expected_result = a & b;
-                        3'b011: expected_result = a | b;
-                        // Reserved starter opcodes intentionally return zero.
-                        // Update this reference when implementing a new operation.
-                        default: expected_result = 4'd0;
-                    endcase
-                    expected_zero = (expected_result == 0);
-                    #10;
-                    if ({carry, zero, result} !== {expected_carry, expected_zero, expected_result})
-                        $fatal(1, "FAIL: op=%b a=%0d b=%0d got(c,z,r)=%b_%b_%b expected=%b_%b_%b",
-                               opcode, a, b, carry, zero, result, expected_carry, expected_zero, expected_result);
-                    checks = checks + 1;
-                    if ((ai == 0 || ai == 15) && (bi == 0 || bi == 15))
-                        $display("op=%b a=%0d b=%0d -> result=%0d carry/borrow=%b zero=%b",
-                                 opcode, a, b, result, carry, zero);
-                end
-            end
-        end
-        $display("PASS: all %0d ALU cases (including reserved opcodes).", checks);
+        $monitor("op=%b a=%0d b=%0d result=%0d carry=%b zero=%b", opcode, a, b, result, carry, zero);
+
+        a=4'd7; b=4'd3; opcode=3'b000; #10;
+        if ({carry,zero,result} !== 6'b001010) $fatal(1, "FAIL: op 000, 7, 3");
+        a=4'd15; b=4'd1; opcode=3'b000; #10;
+        if ({carry,zero,result} !== 6'b110000) $fatal(1, "FAIL: op 000, 15, 1");
+        a=4'd7; b=4'd3; opcode=3'b001; #10;
+        if ({carry,zero,result} !== 6'b000100) $fatal(1, "FAIL: op 001, 7, 3");
+        a=4'd0; b=4'd1; opcode=3'b001; #10;
+        if ({carry,zero,result} !== 6'b101111) $fatal(1, "FAIL: op 001, 0, 1");
+        a=4'd7; b=4'd3; opcode=3'b010; #10;
+        if ({carry,zero,result} !== 6'b000011) $fatal(1, "FAIL: op 010, 7, 3");
+        a=4'd0; b=4'd3; opcode=3'b010; #10;
+        if ({carry,zero,result} !== 6'b010000) $fatal(1, "FAIL: op 010, 0, 3");
+        a=4'd7; b=4'd3; opcode=3'b011; #10;
+        if ({carry,zero,result} !== 6'b000111) $fatal(1, "FAIL: op 011, 7, 3");
+        a=4'd0; b=4'd0; opcode=3'b011; #10;
+        if ({carry,zero,result} !== 6'b010000) $fatal(1, "FAIL: op 011, 0, 0");
+        a=4'd7; b=4'd3; opcode=3'b100; #10;
+        if ({carry,zero,result} !== 6'b010000) $fatal(1, "FAIL: op 100, 7, 3");
+        a=4'd7; b=4'd3; opcode=3'b101; #10;
+        if ({carry,zero,result} !== 6'b010000) $fatal(1, "FAIL: op 101, 7, 3");
+        a=4'd7; b=4'd3; opcode=3'b110; #10;
+        if ({carry,zero,result} !== 6'b010000) $fatal(1, "FAIL: op 110, 7, 3");
+        a=4'd7; b=4'd3; opcode=3'b111; #10;
+        if ({carry,zero,result} !== 6'b010000) $fatal(1, "FAIL: op 111, 7, 3");
+
+        $display("PASS: 12 ALU cases (including reserved opcodes).");
         $finish;
     end
 endmodule

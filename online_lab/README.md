@@ -25,9 +25,9 @@ No local Vivado installation or FPGA board is needed. These are functional RTL s
 | [Full adder](01_full_adder/) | [design.sv](01_full_adder/design.sv) | [testbench.sv](01_full_adder/testbench.sv) | `PASS: all 8 full-adder cases.` |
 | [4-bit counter](02_counter/) | [design.sv](02_counter/design.sv) | [testbench.sv](02_counter/testbench.sv) | `PASS: reset, count, wraparound and restart.` |
 | [Half adder](03_half_adder/) | [design.sv](03_half_adder/design.sv) | [testbench.sv](03_half_adder/testbench.sv) | `PASS: all 4 half-adder cases.` |
-| [4-bit ripple-carry adder](04_ripple_carry_adder/) | [design.sv](04_ripple_carry_adder/design.sv) | [testbench.sv](04_ripple_carry_adder/testbench.sv) | `PASS: all 512 ripple-carry-adder cases.` |
-| [4-bit multiplier](05_multiplier/) | [design.sv](05_multiplier/design.sv) | [testbench.sv](05_multiplier/testbench.sv) | `PASS: all 256 multiplier cases.` |
-| [4-bit starter ALU](06_alu/) | [design.sv](06_alu/design.sv) | [testbench.sv](06_alu/testbench.sv) | `PASS: all 2048 ALU cases (including reserved opcodes).` |
+| [4-bit ripple-carry adder](04_ripple_carry_adder/) | [design.sv](04_ripple_carry_adder/design.sv) | [testbench.sv](04_ripple_carry_adder/testbench.sv) | `PASS: 6 ripple-carry-adder cases.` |
+| [4-bit multiplier](05_multiplier/) | [design.sv](05_multiplier/design.sv) | [testbench.sv](05_multiplier/testbench.sv) | `PASS: 6 multiplier cases.` |
+| [4-bit starter ALU](06_alu/) | [design.sv](06_alu/design.sv) | [testbench.sv](06_alu/testbench.sv) | `PASS: 12 ALU cases (including reserved opcodes).` |
 
 Folders are independent. The ripple-carry design already contains its full-adder module. The ALU design already contains its helper module. Do not paste a testbench into `design.sv`, mix activities, or add duplicate helper modules.
 
@@ -46,7 +46,7 @@ The **design** describes the circuit. Its **testbench** is a separate module tha
 | `FAIL` or `$fatal` in the Log | Read the reported inputs, actual value, and expected value; the checker has found a mismatch |
 | No waveform window | Resolve compilation/test failures first, enable EPWave, and allow pop-ups |
 | Empty waveform | The bench must run and write `dump.vcd`; use Get Signals to add signals |
-| No final PASS / simulation keeps running | Use the matching testbench and its `$finish`; the counter also has a timeout watchdog |
+| No final PASS / simulation keeps running | Use the matching testbench and its `$finish` |
 | Unexpected ALU subtraction flag | `carry` means **borrow** during SUB; read the ALU activity's opcode table |
 | New ALU opcode makes the old test fail | Update the reference case for that reserved opcode when implementing the exercise |
 

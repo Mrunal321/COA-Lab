@@ -24,7 +24,7 @@ Choose **SystemVerilog/Verilog**, **Icarus Verilog**, and compile option `-g2012
 | 1 | 1 | 0 | 1 | 0 |
 | 1 | 1 | 1 | 1 | 1 |
 
-The circuit uses the original sum-of-products equations. The testbench uses a separate two-bit arithmetic reference. Try the deliberate carry bug in the instructor guide.
+The circuit uses the original sum-of-products equations. The testbench applies all eight input combinations directly and checks the expected two-bit result. Try the deliberate carry bug in the instructor guide.
 
 Successful final log message:
 

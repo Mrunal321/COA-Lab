@@ -3,24 +3,22 @@
 module tb;
     reg a, b;
     wire sum, carry;
-    reg [1:0] expected;
-    integer i;
     half_adder dut(.a(a), .b(b), .sum(sum), .carry(carry));
 
     initial begin
         $dumpfile("dump.vcd");
         $dumpvars(0, tb);
-        $display("a b | carry sum");
-        for (i = 0; i < 4; i = i + 1) begin
-            {a, b} = i[1:0];
-            // Extend both inputs to two bits so the carry cannot be lost.
-            expected = {1'b0, a} + {1'b0, b};
-            #10;
-            if ({carry, sum} !== expected)
-                $fatal(1, "FAIL: a=%b b=%b result=%b%b expected=%b",
-                       a, b, carry, sum, expected);
-            $display("%b %b |   %b    %b", a, b, carry, sum);
-        end
+        $monitor("a=%b b=%b sum=%b carry=%b", a, b, sum, carry);
+
+        a=0; b=0; #10;
+        if ({carry,sum} !== 2'b00) $fatal(1, "FAIL: 00");
+        a=0; b=1; #10;
+        if ({carry,sum} !== 2'b01) $fatal(1, "FAIL: 01");
+        a=1; b=0; #10;
+        if ({carry,sum} !== 2'b01) $fatal(1, "FAIL: 10");
+        a=1; b=1; #10;
+        if ({carry,sum} !== 2'b10) $fatal(1, "FAIL: 11");
+
         $display("PASS: all 4 half-adder cases.");
         $finish;
     end

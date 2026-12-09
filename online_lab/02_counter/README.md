@@ -21,7 +21,7 @@ Choose **SystemVerilog/Verilog**, **Icarus Verilog**, and compile option `-g2012
 | Second reset at 182 ns | 0 at 183 ns, before the next clock edge |
 | Restart edge at 195 ns | 1 at 196 ns |
 
-The bench makes 20 state checks: initial reset, 17 counting edges, second reset, restart. It samples 1 ns after each event to avoid nonblocking-assignment races. A 300 ns watchdog prevents a stalled exercise from running forever.
+The bench makes 8 checks with fixed delays: initial reset, selected counts including wraparound, second reset, and restart. It checks outputs away from clock edges after state updates.
 
 Successful final log message:
 

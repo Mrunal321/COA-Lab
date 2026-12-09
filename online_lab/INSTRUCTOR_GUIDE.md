@@ -1,6 +1,6 @@
 # Instructor guide for the FDP lab
 
-Use the participant handout alongside the three core activity folders. Four browser-ready extension folders are also supplied. The core learning outcomes are to distinguish a design from its testbench, verify a full adder exhaustively, explain counter state and reset, and support a correctness claim with tests and waveforms.
+Use the participant handout alongside the three activity folders. The core learning outcomes are to distinguish a design from its testbench, verify a full adder exhaustively, explain counter state and reset, and support a correctness claim with tests and waveforms.
 
 ## Before the session
 
@@ -25,7 +25,7 @@ Use the participant handout alongside the three core activity folders. Four brow
 
 ## Full-adder discussion
 
-Keep the original sum-of-products implementation and derive its equivalence to `a ^ b ^ cin`. The testbench uses arithmetic rather than the same Boolean expression as its reference. Explicitly extend each one-bit operand to two bits to retain carry. Explain `{cout, sum}` and `!==`: an unknown output must fail the check.
+Keep the original sum-of-products implementation and derive its equivalence to `a ^ b ^ cin`. The testbench applies each input combination directly, waits 10 ns, and compares `{cout, sum}` with the two-bit answer from the truth table. Explain `!==`: an unknown output must fail the check.
 
 For the deliberate bug, replace only the carry equation with `assign cout = a & b;`. The first failure in the supplied sequence is `a=0, b=1, cin=1` (input `011`): the expected result is `10`, while the faulty result is `00`. Restore the original equation and rerun all eight cases. A waveform may not open after `$fatal`; read the Log first.
 
@@ -33,7 +33,7 @@ For the deliberate bug, replace only the carry equation with `assign cout = a & 
 
 The clock starts at zero, toggles every 5 ns, and has a 10 ns period. Reset is active high and asynchronous. Initial assertion at 2 ns establishes a known count before the first rising edge at 5 ns. Reset is released at 12 ns; counting begins at 15 ns.
 
-The testbench samples 1 ns after each event so that nonblocking assignments have updated. That sampling interval is not a measured propagation delay. The 16th counting edge, at 165 ns, wraps the four-bit count from 15 to 0. The 17th edge, at 175 ns, gives 1. A second reset at 182 ns clears it before the next rising edge at 185 ns. Reset is released at 187 ns; the next count is 1 at 195 ns.
+The testbench uses fixed delays to check selected counts away from clock edges after nonblocking assignments have updated. Those delays are not measured propagation delays. The 16th counting edge, at 165 ns, wraps the four-bit count from 15 to 0. The 17th edge, at 175 ns, gives 1. A second reset at 182 ns clears it before the next rising edge at 185 ns. Reset is released at 187 ns; the next count is 1 at 195 ns.
 
 For the reset challenge, change the sensitivity list to `always @(posedge clk)` while keeping `if (rst)`. This is a synchronous-reset variant. The unchanged testbench correctly fails at 3 ns because it expects asynchronous reset before the first edge. To investigate the second reset as well, temporarily replace `$fatal` with `$display` in a separate exploratory copy, rerun, and inspect 182–185 ns. Restore `$fatal` and the original asynchronous design before submitting the final activity.
 
@@ -50,4 +50,4 @@ For a learner extension, add an enable input or make a modulo-10 counter and upd
 
 ## Extensions using the original materials
 
-Use the original ripple-carry adder to discuss hierarchy and carry propagation, the multiplier to discuss result width, and the ALU to discuss opcode selection. Treat these as optional after the core two-hour lab. Do not infer real carry-chain delay from the zero-delay RTL waveform. Use the complete `design.sv` and `testbench.sv` pairs in `03_half_adder`, `04_ripple_carry_adder`, `05_multiplier`, and `06_alu`. They already include helper modules, VCD capture, and exhaustive checks. During ALU subtraction, `carry` means borrow; reserved opcodes remain student exercises. Each extension folder explains its expected behavior. All activities can be checked with `python3 scripts/run_simulations.py --all`.
+Use the original ripple-carry adder to discuss hierarchy and carry propagation, the multiplier to discuss result width, and the ALU to discuss opcode selection. Treat these as optional after the core two-hour lab. Do not infer real carry-chain delay from the zero-delay RTL waveform. Add VCD dumping to each original testbench and include all required design modules before using the browser workflow.

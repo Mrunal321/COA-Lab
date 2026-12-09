@@ -24,10 +24,10 @@ Click a circuit name for its explanation, expected results, and waveform signals
 | [AND gate](online_lab/00_and_gate/) | [design.sv](online_lab/00_and_gate/design.sv) | [testbench.sv](online_lab/00_and_gate/testbench.sv) | All 4 inputs |
 | [Half adder](online_lab/03_half_adder/) | [design.sv](online_lab/03_half_adder/design.sv) | [testbench.sv](online_lab/03_half_adder/testbench.sv) | All 4 inputs |
 | [Full adder](online_lab/01_full_adder/) | [design.sv](online_lab/01_full_adder/design.sv) | [testbench.sv](online_lab/01_full_adder/testbench.sv) | All 8 inputs |
-| [4-bit counter](online_lab/02_counter/) | [design.sv](online_lab/02_counter/design.sv) | [testbench.sv](online_lab/02_counter/testbench.sv) | Reset, count, wraparound, restart: 20 checks |
-| [4-bit ripple-carry adder](online_lab/04_ripple_carry_adder/) | [design.sv](online_lab/04_ripple_carry_adder/design.sv) | [testbench.sv](online_lab/04_ripple_carry_adder/testbench.sv) | All 512 inputs |
-| [4-bit multiplier](online_lab/05_multiplier/) | [design.sv](online_lab/05_multiplier/design.sv) | [testbench.sv](online_lab/05_multiplier/testbench.sv) | All 256 inputs |
-| [4-bit starter ALU](online_lab/06_alu/) | [design.sv](online_lab/06_alu/design.sv) | [testbench.sv](online_lab/06_alu/testbench.sv) | All 2048 input/opcode combinations, including reserved starter behavior |
+| [4-bit counter](online_lab/02_counter/) | [design.sv](online_lab/02_counter/design.sv) | [testbench.sv](online_lab/02_counter/testbench.sv) | Reset, count, wraparound, restart: 8 checks |
+| [4-bit ripple-carry adder](online_lab/04_ripple_carry_adder/) | [design.sv](online_lab/04_ripple_carry_adder/design.sv) | [testbench.sv](online_lab/04_ripple_carry_adder/testbench.sv) | 6 selected input cases |
+| [4-bit multiplier](online_lab/05_multiplier/) | [design.sv](online_lab/05_multiplier/design.sv) | [testbench.sv](online_lab/05_multiplier/testbench.sv) | 6 selected input cases |
+| [4-bit starter ALU](online_lab/06_alu/) | [design.sv](online_lab/06_alu/design.sv) | [testbench.sv](online_lab/06_alu/testbench.sv) | 12 selected cases, including reserved starter behavior |
 
 Each testbench stops on a mismatch and prints a final `PASS` message only after its checks complete. Each activity saves a waveform. The ripple-carry adder's `design.sv` already includes its full-adder dependency; no extra browser file is needed.
 

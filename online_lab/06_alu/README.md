@@ -21,12 +21,12 @@ Choose **SystemVerilog/Verilog**, **Icarus Verilog**, and compile option `-g2012
 | `011` | Bitwise OR | 0 |
 | `100`-`111` | Reserved student exercises; starter result is 0 | 0 |
 
-`zero` is 1 exactly when the four-bit result is 0. For example, 0-1 gives result 15, borrow 1, zero 0. The bench checks 2048 combinations, including the starter behavior of reserved opcodes. Reserved opcodes are not implemented ALU operations; update their reference cases when adding your own operations. The circuit retains the original wire/assign implementation.
+`zero` is 1 exactly when the four-bit result is 0. For example, 0-1 gives result 15, borrow 1, zero 0. The bench checks 12 selected combinations, including the starter behavior of reserved opcodes. Reserved opcodes are not implemented ALU operations; update their expected values in the testbench when adding your own operations. The circuit retains the original wire/assign implementation.
 
 Successful final log message:
 
 ```text
-PASS: all 2048 ALU cases (including reserved opcodes).
+PASS: 12 ALU cases (including reserved opcodes).
 ```
 
 The supplied testbench checks outputs with `!==`, so an unexpected X or Z fails instead of being silently accepted. It writes `dump.vcd`. In EPWave, select **Get Signals** and add `opcode`, `a`, `b`, `result`, `carry`, `zero`. Start with **Zoom Fit**; zoom into individual cases to read values. Testbench `#10` waits space out cases and are not physical propagation-delay measurements.

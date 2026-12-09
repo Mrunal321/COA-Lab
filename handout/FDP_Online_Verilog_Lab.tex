@@ -279,9 +279,8 @@ It is equivalent to \texttt{a \^{} b \^{} cin}.
 \lstinputlisting{../online_lab/01_full_adder/design.sv}
 
 \begin{concept}{Purpose of the testbench}
-The design describes the circuit. The testbench supplies inputs and compares
-the circuit's result with a predicted answer. Here, the prediction uses binary
-addition rather than repeating the design's Boolean equations.
+The design describes the circuit. The testbench applies each input combination
+and compares the output with the corresponding answer from the truth table.
 \end{concept}
 
 \begin{activity}{Discussion}
@@ -293,7 +292,7 @@ has that a half adder does not.
 \clearpage
 \section{5\quad Full-adder test and observations}
 \subsection{Testbench code (testbench.sv)}
-\lstinputlisting{../online_lab/01_full_adder/testbench.sv}
+\lstinputlisting[basicstyle=\ttfamily\scriptsize]{../online_lab/01_full_adder/testbench.sv}
 
 \subsection{Simulation results}
 Run the simulation. The final success message should be:
@@ -304,9 +303,10 @@ In EPWave, add \texttt{a}, \texttt{b}, \texttt{cin}, \texttt{sum}, and
 \texttt{cout}. Each input combination occupies 10 ns, from 0 to 80 ns.
 
 \begin{itemize}
-\item \texttt{\{a,b,cin\} = i[2:0]} generates the eight input patterns.
-\item \texttt{\{1'b0,a\}} extends a one-bit input to two bits so the arithmetic
-reference retains the carry.
+\item Each line sets \texttt{a}, \texttt{b}, and \texttt{cin} directly, then
+waits 10 ns before checking the result.
+\item \texttt{\{cout,sum\}} combines the carry and sum into a two-bit answer.
+For example, \texttt{2'b10} means carry 1 and sum 0.
 \item \texttt{!==} detects a mismatch, including unknown output bits.
 \texttt{\$fatal} reports the failing case and stops the run.
 \end{itemize}
@@ -343,7 +343,7 @@ asynchronous: asserting it does not wait for a rising clock edge.\\[3pt]
 \subsection{Expected count sequence}
 The supplied testbench toggles the clock every 5 ns, giving a 10 ns period.
 It asserts reset at 2 ns and releases it at 12 ns. The first counting edge is
-at 15 ns. It samples results 1 ns after each event.
+at 15 ns. The checks use fixed delays and sample away from clock edges.
 
 \begin{center}
 \begin{tabularx}{.97\textwidth}{@{}p{2.5cm}Y >{\raggedright\arraybackslash}p{2.8cm}@{}}
@@ -372,10 +372,10 @@ Why does the second reset clear the count before the next rising edge at
 \subsection{Testbench code (testbench.sv)}
 \lstinputlisting{../online_lab/02_counter/testbench.sv}
 
-The \texttt{check} task waits 1 ns before comparing the output. This allows the
-nonblocking update to complete; this wait is not a measured device delay.
-\texttt{check(i \% 16)} gives the expected count for 17 clock edges, including
-the transition from 15 to 0.
+Each reset value is set directly, with fixed delays between changes. The clock
+changes every 5 ns. The testbench checks selected counts, including 15, the
+wraparound to 0, and the restart after reset. Checks take place away from clock
+edges so the counter has updated; these delays do not measure device timing.
 
 \textbf{Success message:}
 \texttt{PASS: reset, count, wraparound and restart.}
@@ -467,9 +467,9 @@ self-checking tests, and every required design module. Replace both browser
 editors with the matching pair; the simulation top is \texttt{tb}.
 \begin{itemize}
 \item \textbf{Half adder:} \path{online_lab/03_half_adder/}; check all four input pairs.
-\item \textbf{Ripple-carry adder:} \path{online_lab/04_ripple_carry_adder/}; both design modules are already in \texttt{design.sv}. Check the carry in \(15+1\). All 512 input combinations are tested.
-\item \textbf{Multiplier:} \path{online_lab/05_multiplier/}; all 256 input pairs are checked. Explain why \(15\times15=225\) needs eight output bits.
-\item \textbf{ALU:} \path{online_lab/06_alu/}; check ADD, SUB, AND, and OR. During subtraction, the output called \texttt{carry} reports borrow. Reserved opcodes return zero in the starter design; update the reference tests when implementing one of them.
+\item \textbf{Ripple-carry adder:} \path{online_lab/04_ripple_carry_adder/}; both design modules are already in \texttt{design.sv}. Check the carry in \(15+1\). Six selected input combinations are tested.
+\item \textbf{Multiplier:} \path{online_lab/05_multiplier/}; six selected input pairs are checked. Explain why \(15\times15=225\) needs eight output bits.
+\item \textbf{ALU:} \path{online_lab/06_alu/}; check ADD, SUB, AND, and OR. During subtraction, the output called \texttt{carry} reports borrow. Reserved opcodes return zero in the starter design; update the expected values when implementing one of them.
 \end{itemize}
 The original \texttt{verilog/} circuits and their \texttt{tb\_*.v} files remain
 available. The browser-ready files avoid having to assemble dependencies or

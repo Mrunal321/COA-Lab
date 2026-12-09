@@ -18,7 +18,7 @@
     "folder": "02_counter",
     "title": "4-bit counter",
     "pass_message": "PASS: reset, count, wraparound and restart.",
-    "checks": 20
+    "checks": 8
   },
   {
     "id": "half_adder",
@@ -31,21 +31,21 @@
     "id": "ripple_carry_adder",
     "folder": "04_ripple_carry_adder",
     "title": "4-bit ripple-carry adder",
-    "pass_message": "PASS: all 512 ripple-carry-adder cases.",
-    "checks": 512
+    "pass_message": "PASS: 6 ripple-carry-adder cases.",
+    "checks": 6
   },
   {
     "id": "multiplier",
     "folder": "05_multiplier",
     "title": "4-bit multiplier",
-    "pass_message": "PASS: all 256 multiplier cases.",
-    "checks": 256
+    "pass_message": "PASS: 6 multiplier cases.",
+    "checks": 6
   },
   {
     "id": "alu",
     "folder": "06_alu",
     "title": "4-bit starter ALU",
-    "pass_message": "PASS: all 2048 ALU cases (including reserved opcodes).",
-    "checks": 2048
+    "pass_message": "PASS: 12 ALU cases (including reserved opcodes).",
+    "checks": 12
   }
 ]

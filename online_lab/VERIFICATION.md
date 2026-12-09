@@ -6,16 +6,16 @@ All seven independent `design.sv` / `testbench.sv` pairs were compiled with **Ic
 |---|---:|---|
 | AND gate | 4 | All binary input pairs |
 | Full adder | 8 | All binary input triples |
-| Counter | 20 | Initial asynchronous reset, 17 counting edges including wraparound, a second asynchronous reset, and restart |
+| Counter | 8 | Initial asynchronous reset, selected counts, wraparound, a second asynchronous reset, and restart |
 | Half adder | 4 | All binary input pairs |
-| Ripple-carry adder | 512 | All 4-bit A/B values and both carry-in values |
-| Multiplier | 256 | All 4-bit A/B values |
-| Starter ALU | 2048 | All 4-bit A/B values and all eight opcodes, including the specified zero result for reserved opcodes |
-| **Total** | **2852** | **2832 exhaustive combinational cases and 20 directed counter checks** |
+| Ripple-carry adder | 6 | Selected inputs, carry propagation, and carry-out |
+| Multiplier | 6 | Selected input pairs including zero and maximum values |
+| Starter ALU | 12 | Selected ADD, SUB, AND, OR and reserved-opcode inputs |
+| **Total** | **48** | **Selected input cases; full coverage for the one-bit gates and adders** |
 
 The extension designs retain the existing circuits in `verilog/`. Helper modules are included in each activity's `design.sv` so it can be copied independently. The ALU retains ADD, SUB, AND, and OR; its subtraction `carry` output means borrow. Reserved opcodes are exercises, not newly implemented operations.
 
-The benches compare arithmetic outputs against widened arithmetic references, check logic outputs directly, and use `!==` so unexpected X/Z values fail. Counter checks sample after state updates and include reset changes away from a clock edge. These are functional RTL checks; the testbench waits and waveforms do not measure FPGA propagation delay or validate a physical board.
+The benches apply inputs directly, compare outputs with explicit expected values, and use `!==` so unexpected X/Z values fail. Counter checks sample after state updates and include reset changes away from a clock edge. These are functional RTL checks; the testbench waits and waveforms do not measure FPGA propagation delay or validate a physical board.
 
 ## Reproduce
 

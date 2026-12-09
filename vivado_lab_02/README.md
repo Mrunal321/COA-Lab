@@ -59,7 +59,7 @@ In the waveform window, display sw and led. Set both buses to **Unsigned Decimal
 | 10 | 6 | 1 | 1 | 1 |
 | 9 | 4 | 0 | 13 | 0 |
 
-PASS is printed for every correct vector and the testbench reports a final pass/fail result.
+The testbench displays the inputs and outputs, reports any failing vector, and prints a final pass/fail result.
 
 ## Post-implementation timing simulation
 
