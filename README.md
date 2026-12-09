@@ -13,7 +13,7 @@ Every browser activity provides these two files:
 
 Select **SystemVerilog/Verilog** and **Icarus Verilog**, set compile options to `-g2012`, and run **one row below at a time**. The simulation top is `tb`. Replace both editors when changing activities. Enable **Open EPWave after run** to view `dump.vcd`. [Step-by-step setup and troubleshooting](online_lab/README.md).
 
-The `.sv` extension is the browser's SystemVerilog filename. These examples use simple Verilog-compatible constructs such as `wire`, `reg`, and `assign`; they are also valid in SystemVerilog mode. Renaming a circuit file does not create a testbench: copy both supplied files.
+The `.sv` extension is the browser's SystemVerilog filename. These examples use simple Verilog-compatible constructs such as `wire`, `reg`, and `assign`; they are also valid in SystemVerilog mode, copy both supplied files.
 
 ## Ready-to-run activities
 
