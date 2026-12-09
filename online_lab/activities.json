@@ -1,0 +1,51 @@
+[
+  {
+    "id": "and_gate",
+    "folder": "00_and_gate",
+    "title": "AND gate",
+    "pass_message": "PASS: all 4 AND-gate cases.",
+    "checks": 4
+  },
+  {
+    "id": "full_adder",
+    "folder": "01_full_adder",
+    "title": "Full adder",
+    "pass_message": "PASS: all 8 full-adder cases.",
+    "checks": 8
+  },
+  {
+    "id": "counter",
+    "folder": "02_counter",
+    "title": "4-bit counter",
+    "pass_message": "PASS: reset, count, wraparound and restart.",
+    "checks": 20
+  },
+  {
+    "id": "half_adder",
+    "folder": "03_half_adder",
+    "title": "Half adder",
+    "pass_message": "PASS: all 4 half-adder cases.",
+    "checks": 4
+  },
+  {
+    "id": "ripple_carry_adder",
+    "folder": "04_ripple_carry_adder",
+    "title": "4-bit ripple-carry adder",
+    "pass_message": "PASS: all 512 ripple-carry-adder cases.",
+    "checks": 512
+  },
+  {
+    "id": "multiplier",
+    "folder": "05_multiplier",
+    "title": "4-bit multiplier",
+    "pass_message": "PASS: all 256 multiplier cases.",
+    "checks": 256
+  },
+  {
+    "id": "alu",
+    "folder": "06_alu",
+    "title": "4-bit starter ALU",
+    "pass_message": "PASS: all 2048 ALU cases (including reserved opcodes).",
+    "checks": 2048
+  }
+]
