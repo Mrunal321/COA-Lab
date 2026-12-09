@@ -1,9 +1,5 @@
 `timescale 1ns/1ps
 
-// Paste this entire file into the right-hand design.sv editor.
-// All required design modules are included below.
-
-// Original circuit from verilog/04_alu/alu_4bit.v
 module alu_full_adder(
     input  wire a,
     input  wire b,
