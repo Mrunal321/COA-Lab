@@ -35,7 +35,7 @@ The ALU implements **ADD, SUB, AND, and OR**. During SUB, the output named `carr
 
 ## FDP workshop materials
 
-Use [FDP_Online_Verilog_Lab.pdf](handout/FDP_Online_Verilog_Lab.pdf) for the two-hour in-person workshop: browser setup, full adder, counter, functional verification, waveform reading, and debugging. The [instructor guide](online_lab/INSTRUCTOR_GUIDE.md) gives timing, discussion prompts, and deliberate-bug exercises. The [complete lab pack](handout/FDP_Online_Lab_Pack.zip) contains the PDF, editable LaTeX, all seven activity pairs, and teaching notes.
+From -->[FDP_Online_Verilog_Lab.pdf](handout/FDP_Online_Verilog_Lab.pdf): browser setup, full adder, counter, functional verification, waveform reading, and debugging. The [instructor guide](online_lab/INSTRUCTOR_GUIDE.md) gives timing, discussion prompts, and deliberate-bug exercises. The [complete lab pack](handout/FDP_Online_Lab_Pack.zip) contains the PDF, editable LaTeX, and all seven activity pairs.
 
 ## Run all checks locally
 
