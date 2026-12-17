@@ -1,40 +1,35 @@
 # 4-bit ripple-carry adder
 
-Chain four full adders to add two unsigned four-bit values plus `cin`. The five-bit answer is `{cout, sum}`.
+## Run in EDA Playground
 
-## Files to use
+Choose **SystemVerilog/Verilog**, **Icarus Verilog**, and compile option `-g2012`. Start a fresh playground and use these three tabs.
 
-| EDA Playground editor | File |
-|---|---|
-| Right: circuit | [design.sv](design.sv) |
-| Left: testbench | [testbench.sv](testbench.sv) |
+| Pane | File | Purpose |
+|---|---|---|
+| Design, click **+** | [full_adder.sv](full_adder.sv) | Define a one-bit adder |
+| Design, default tab | [design.sv](design.sv) | Include the definition once and connect four instances |
+| Testbench | [testbench.sv](testbench.sv) | Drive the inputs and check six results |
 
-Choose **SystemVerilog/Verilog**, **Icarus Verilog**, and compile option `-g2012`. Enable **Open EPWave after run**. Replace both editors and run this activity by itself; the simulation top is `tb`. [Full browser instructions](../README.md#run-in-eda-playground).
+Use the exact filename `full_adder.sv` so the include directive finds it. Select **Open EPWave after run** and click **Run**. The simulation top is `tb`.
 
-## Expected behavior
+## Trace the signals
 
-| a | b | cin | cout | sum |
-|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 0 |
-| 15 | 1 | 0 | 1 | 0 |
-| 15 | 15 | 1 | 1 | 15 |
+Read each named connection as `.module_port(local_signal)`. For example, `.a(operand_a)` drives the adder input. The connection `.sum(tb_sum)` sends the result back to the testbench.
 
-Both the full-adder module and its four-bit wrapper are already in `design.sv`. Do not add a second copy of either module. Six selected input combinations are checked. The zero-delay RTL waveform does not measure real carry-chain delay.
+| Testbench | Adder port | Direction at the adder |
+|---|---|---|
+| operand_a | a | Input |
+| operand_b | b | Input |
+| tb_cin | cin | Input |
+| tb_sum | sum | Output |
+| tb_cout | cout | Output |
 
-Successful final log message:
+In EPWave, use **Get Signals** to add the five testbench signals. Expand `tb.dut` and add `c1`, `c2`, and `c3`. At 30 ns, 15 + 1 produces three internal carries, a high `tb_cout` and a zero `tb_sum`. The five-bit result `{tb_cout, tb_sum}` is 10000 in binary. The 10 ns intervals separate test cases and do not measure hardware delay.
 
-```text
-PASS: 6 ripple-carry-adder cases.
-```
-
-The supplied testbench checks outputs with `!==`, so an unexpected X or Z fails instead of being silently accepted. It writes `dump.vcd`. In EPWave, select **Get Signals** and add `a`, `b`, `cin`, `sum`, `cout`; expand `dut` to view `c1`, `c2`, `c3`. Start with **Zoom Fit**; zoom into individual cases to read values. Testbench `#10` waits space out cases and are not physical propagation-delay measurements.
+Expected log line: `PASS: 6 ripple-carry-adder cases.`
 
 ## Run locally
 
-From the repository root:
+From this folder, run `iverilog -g2012 -s tb -o adder.vvp design.sv testbench.sv` followed by `vvp adder.vvp`. The include directive loads `full_adder.sv`, so compiling it separately would duplicate the definition.
 
-```bash
-python3 scripts/run_simulations.py --activity ripple_carry_adder
-```
-
-The log and waveform are written to `build/ripple_carry_adder/`. No local tools are needed for the browser workflow.
+In Vivado, keep both design files together and use `ripple_carry_adder_4bit` as the synthesis top. If copying sources into a project, copy the included file alongside `design.sv` and mark it as a Verilog Header. The Blackboard XDC still uses the adder ports.

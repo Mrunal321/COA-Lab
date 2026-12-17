@@ -1,22 +1,6 @@
 `timescale 1ns/1ps
+`include "full_adder.sv"
 
-module full_adder(
-    input  wire a,
-    input  wire b,
-    input  wire cin,
-    output wire sum,
-    output wire cout
-);
-
-assign sum  = (~a & ~b & cin) |
-              (~a &  b & ~cin) |
-              ( a & ~b & ~cin) |
-              ( a &  b & cin);
-assign cout = (a & b) | (b & cin) | (a & cin);
-
-endmodule
-
-// Original circuit from verilog/02_ripple_carry_adder/ripple_carry_adder_4bit.v
 module ripple_carry_adder_4bit(
     input  wire [3:0] a,
     input  wire [3:0] b,
@@ -25,13 +9,22 @@ module ripple_carry_adder_4bit(
     output wire       cout
 );
 
-wire c1;
-wire c2;
-wire c3;
+    wire c1, c2, c3;
 
-full_adder fa0(a[0], b[0], cin, sum[0], c1);
-full_adder fa1(a[1], b[1], c1,  sum[1], c2);
-full_adder fa2(a[2], b[2], c2,  sum[2], c3);
-full_adder fa3(a[3], b[3], c3,  sum[3], cout);
-
+    full_adder fa0 (
+        .bit_a(a[0]), .bit_b(b[0]), .carry_in(cin),
+        .sum_bit(sum[0]), .carry_out(c1)
+    );
+    full_adder fa1 (
+        .bit_a(a[1]), .bit_b(b[1]), .carry_in(c1),
+        .sum_bit(sum[1]), .carry_out(c2)
+    );
+    full_adder fa2 (
+        .bit_a(a[2]), .bit_b(b[2]), .carry_in(c2),
+        .sum_bit(sum[2]), .carry_out(c3)
+    );
+    full_adder fa3 (
+        .bit_a(a[3]), .bit_b(b[3]), .carry_in(c3),
+        .sum_bit(sum[3]), .carry_out(cout)
+    );
 endmodule

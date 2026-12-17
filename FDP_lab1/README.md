@@ -1,6 +1,6 @@
 # SystemVerilog lab
 
-Each activity has a complete **design.sv + testbench.sv** pair. Start with the AND gate, then the full adder and counter for the two-hour FDP session. Half adder, ripple-carry adder, multiplier, and ALU are also ready to run. Each folder has a short explanation and expected output.
+Each activity has a design and a testbench. The ripple-carry adder also needs a separate full-adder file. Start with the AND gate, then the full adder and counter for the two-hour FDP session. Half adder, ripple-carry adder, multiplier, and ALU are also ready to run. Each folder has a short explanation and expected output.
 
 
 ## Run in EDA Playground
@@ -8,7 +8,7 @@ Each activity has a complete **design.sv + testbench.sv** pair. Start with the A
 1. Open <https://www.edaplayground.com/> and log in before the session.
 2. Select **SystemVerilog/Verilog** under **Testbench + Design** and **Icarus Verilog** under **Tools & Simulators**. Use the available version and set **Compile Options** to `-g2012`.
 3. Pick one activity below. Copy its **complete `design.sv`** into the **right Design editor**. Copy its **complete `testbench.sv`** into the **left Testbench editor**. On GitHub, **Raw** shows a plain-text file that is easy to copy.
-4. Run only that pair. Every testbench has the top module name `tb`; set the simulation top to `tb` if the chosen tool asks for it.
+4. Run one activity at a time. For the ripple-carry adder, add a Design tab named `full_adder.sv` using **+**. Every testbench has the top module name `tb`; set the simulation top to `tb` if the chosen tool asks for it.
 5. Enable **Open EPWave after run**, allow pop-ups, and click **Run**.
 6. Read the **Log** first. The final `PASS` message means that the specified checks completed. A waveform by itself does not prove the outputs are correct.
 7. In EPWave, click **Get Signals**, select signals under `tb` and `dut`, then **Append** them. Use **Zoom Fit**, then zoom into a few cases. Unsigned or hexadecimal radix helps with buses.
@@ -24,11 +24,11 @@ No local Vivado installation or FPGA board is needed. These are functional RTL s
 | [Half adder](03_half_adder/) | [design.sv](03_half_adder/design.sv) | [testbench.sv](03_half_adder/testbench.sv) | `PASS: all 4 half-adder cases.` |
 | [Full adder](01_full_adder/) | [design.sv](01_full_adder/design.sv) | [testbench.sv](01_full_adder/testbench.sv) | `PASS: all 8 full-adder cases.` |
 | [4-bit counter](02_counter/) | [design.sv](02_counter/design.sv) | [testbench.sv](02_counter/testbench.sv) | `PASS: reset, count, wraparound and restart.` |
-| [4-bit ripple-carry adder](04_ripple_carry_adder/) | [design.sv](04_ripple_carry_adder/design.sv) | [testbench.sv](04_ripple_carry_adder/testbench.sv) | `PASS: 6 ripple-carry-adder cases.` |
+| [4-bit ripple-carry adder](04_ripple_carry_adder/) | [design.sv](04_ripple_carry_adder/design.sv) + [full_adder.sv](04_ripple_carry_adder/full_adder.sv) | [testbench.sv](04_ripple_carry_adder/testbench.sv) | `PASS: 6 ripple-carry-adder cases.` |
 | [4-bit multiplier](05_multiplier/) | [design.sv](05_multiplier/design.sv) | [testbench.sv](05_multiplier/testbench.sv) | `PASS: 6 multiplier cases.` |
 | [4-bit starter ALU](06_alu/) | [design.sv](06_alu/design.sv) | [testbench.sv](06_alu/testbench.sv) | `PASS: 12 ALU cases (including reserved opcodes).` |
 
-Folders are independent. The ripple-carry design already contains its full-adder module. The ALU design already contains its helper module. Do not paste a testbench into `design.sv`, mix activities, or add duplicate helper modules.
+Folders are independent. The ripple-carry design includes the separate `full_adder.sv` tab. The ALU design already contains its helper module. Do not paste a testbench into `design.sv`, mix activities, or add duplicate helper modules.
 
 ## What does .sv mean?
 
